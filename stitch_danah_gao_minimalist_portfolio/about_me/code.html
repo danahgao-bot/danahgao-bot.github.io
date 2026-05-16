@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#ecf1f8",
+                        "on-surface-variant": "#5b403f",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#e4e9f0",
+                        "surface-variant": "#dee3ea",
+                        "inverse-surface": "#2b3136",
+                        "inverse-primary": "#ffb3b2",
+                        "secondary-fixed": "#dbe3f0",
+                        "on-primary-container": "#fffbff",
+                        "on-primary-fixed": "#410008",
+                        "on-secondary-fixed-variant": "#3f4752",
+                        "secondary-fixed-dim": "#bfc7d4",
+                        "carbon-fiber": "#0e0e0e",
+                        "primary-container": "#dd2d42",
+                        "on-secondary-fixed": "#141c25",
+                        "on-tertiary-container": "#f5fff8",
+                        "outline": "#906f6f",
+                        "panel-surface": "#f0f2f5",
+                        "surface-container-highest": "#dee3ea",
+                        "primary-fixed-dim": "#ffb3b2",
+                        "on-tertiary-fixed-variant": "#00513b",
+                        "on-secondary": "#ffffff",
+                        "chassis-text": "#2d3436",
+                        "status-green": "#2ed573",
+                        "surface-tint": "#bc0d2e",
+                        "on-secondary-container": "#5b636e",
+                        "surface-dim": "#d5dae1",
+                        "safety-orange": "#ff4757",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#ffdad9",
+                        "outline-variant": "#e4bdbc",
+                        "recessed-base": "#d1d9e6",
+                        "tertiary-container": "#008562",
+                        "on-tertiary-fixed": "#002116",
+                        "surface-container": "#e9eef5",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#f6f9ff",
+                        "primary": "#b9082c",
+                        "tertiary": "#00694d",
+                        "on-primary-fixed-variant": "#920020",
+                        "surface-container-low": "#eff4fb",
+                        "secondary": "#575f6a",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#7ef9ca",
+                        "secondary-container": "#d8e0ed",
+                        "on-background": "#171c21",
+                        "background": "#f6f9ff",
+                        "tertiary-fixed-dim": "#60dcaf",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#f6f9ff",
+                        "on-surface": "#171c21"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "panel-margin": "24px",
+                        "component-gap": "8px",
+                        "unit": "4px",
+                        "inner-padding": "12px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "embossed-label": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "technical-label": ["JetBrains Mono"],
+                        "headline-lg": ["Inter"],
+                        "technical-data": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "embossed-label": ["11px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "800"}],
+                        "body-lg": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "technical-label": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "technical-data": ["13px", {"lineHeight": "1.2", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>.bg-noise {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDJ3F0KJ_jVjBSshfgejmzfKpZRTyXBXVfuvoubU_mK-C_U2ysmVPrtmAEgoRXZtC3WelcTB_l4qjt9sYrrB-iAPaDejNR8ru0Dy_SRFUiuxBu1BIJVxaOviwALJsbh9YQzjgoTGym3wqDIstP7QvECbUD7g2G5MmB2wSECni6gXUqqsFlWuKHyy5R6m7lM83nXRe4FiZMdnn4umIxXk6qFoLeyGhLEnU1srJckk3cM4OiRG6iV_W8FzlM21xU4BkBovV0RbuZ0CXxZ);
+    background-repeat: repeat
+    }
+.neumorphic-extruded {
+    box-shadow: 4px 4px 10px #b8c2d1, -4px -4px 10px #fff
+    }
+.neumorphic-recessed {
+    box-shadow: inset 4px 4px 8px #a3b1c6, inset -4px -4px 8px #fff
+    }
+.mechanical-transition {
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1)
+    }
+.screw-head {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #a3b1c6;
+    box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.4), 1px 1px 1px rgba(255, 255, 255, 0.8);
+    position: absolute
+    }
+.vent-slot {
+    height: 2px;
+    background: rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+    margin-bottom: 4px
+    }</style>
+</head>
+<body class="bg-panel-surface text-on-surface font-body-md overflow-x-hidden min-h-screen">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 border-b border-white/10 bg-surface/80 backdrop-blur-md flex justify-between items-center h-16 px-gutter max-w-full shadow-[inset_-2px_-2px_5px_rgba(255,255,255,0.7),inset_2px_2px_5px_rgba(0,0,0,0.1)]">
+<div class="font-headline-sm text-headline-sm font-extrabold text-primary tracking-tighter">DANAH GAO</div>
+<div class="hidden md:flex gap-gutter items-center">
+<a class="font-technical-label text-technical-label uppercase tracking-widest text-on-surface-variant opacity-70 hover:opacity-100 hover:text-safety-orange transition-all duration-300" href="#">Home</a>
+<a class="font-technical-label text-technical-label uppercase tracking-widest text-safety-orange font-bold border-b-2 border-safety-orange" href="#">About Me</a>
+<a class="font-technical-label text-technical-label uppercase tracking-widest text-on-surface-variant opacity-70 hover:opacity-100 hover:text-safety-orange transition-all duration-300" href="#">Works</a>
+<a class="font-technical-label text-technical-label uppercase tracking-widest text-on-surface-variant opacity-70 hover:opacity-100 hover:text-safety-orange transition-all duration-300" href="#">Contact Me</a>
+</div>
+<div class="flex items-center gap-component-gap">
+<button class="material-symbols-outlined text-primary p-2 active:scale-95 transition-transform" data-icon="sensors">sensors</button>
+</div>
+</nav>
+<!-- Main Chassis Content -->
+<main class="mt-24 mb-16 px-panel-margin max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Left: BIO Section -->
+<section class="md:col-span-5 relative">
+<div class="bg-surface neumorphic-extruded border border-white/40 p-8 rounded-lg relative overflow-hidden bg-noise">
+<!-- Mechanical Accents -->
+<div class="screw-head top-3 left-3"></div>
+<div class="screw-head top-3 right-3"></div>
+<div class="screw-head bottom-3 left-3"></div>
+<div class="screw-head bottom-3 right-3"></div>
+<div class="mb-6 flex items-center justify-between">
+<span class="font-technical-label text-technical-label text-primary uppercase tracking-widest bg-secondary-container/30 px-3 py-1 rounded border border-outline/10">ID-001 // BIO</span>
+<div class="flex flex-col gap-1 w-12">
+<div class="vent-slot"></div>
+<div class="vent-slot"></div>
+<div class="vent-slot"></div>
+</div>
+</div>
+<div class="space-y-6">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Systems Architect &amp; <br/><span class="text-primary">UI Engineer</span></h1>
+<div class="neumorphic-recessed p-6 rounded-lg bg-surface-container-low/50">
+<p class="font-body-lg text-body-lg text-secondary leading-relaxed mb-4">
+                            Operating at the intersection of heavy industrial design and fluid digital experiences. I specialize in building robust, "over-engineered" interfaces that prioritize user agency and tactical feedback.
+                        </p>
+<p class="font-body-lg text-body-lg text-secondary leading-relaxed">
+                            My methodology treats software as a physical tool—durable, precise, and visually grounded in the mechanical world.
+                        </p>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-4 border-l-4 border-safety-orange bg-surface-variant/20">
+<div class="font-technical-label text-technical-label text-on-surface-variant uppercase mb-1">Status</div>
+<div class="flex items-center gap-2">
+<div class="w-2.5 h-2.5 rounded-full bg-status-green shadow-[0_0_8px_#2ed573]"></div>
+<span class="font-technical-data text-technical-data text-on-surface">ACTIVE_OPERATIONS</span>
+</div>
+</div>
+<div class="p-4 border-l-4 border-primary bg-surface-variant/20">
+<div class="font-technical-label text-technical-label text-on-surface-variant uppercase mb-1">Location</div>
+<span class="font-technical-data text-technical-data text-on-surface">SF_NODE_GRID</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Right: WORK EXPERIENCE Timeline -->
+<section class="md:col-span-7 space-y-gutter">
+<div class="flex items-center gap-component-gap mb-4">
+<span class="material-symbols-outlined text-safety-orange" data-icon="history">history</span>
+<h2 class="font-headline-md text-headline-md text-on-surface uppercase tracking-tight">Deployment History</h2>
+</div>
+<!-- Role 1 -->
+<div class="group mechanical-transition hover:-translate-y-1 bg-surface neumorphic-extruded border border-white/40 p-6 rounded-lg relative bg-noise">
+<div class="screw-head top-2 left-2"></div>
+<div class="screw-head top-2 right-2"></div>
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+<div>
+<div class="font-technical-data text-technical-data text-safety-orange mb-1">2021 — PRESENT</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Lead Interface Strategist</h3>
+<div class="font-technical-label text-technical-label text-secondary uppercase">Aero-Dynamic Solutions</div>
+</div>
+<div class="bg-surface-container-highest px-3 py-1 rounded text-primary font-technical-data text-technical-data border border-outline/10">
+                        SR_LVL_04
+                    </div>
+</div>
+<div class="mt-4 pt-4 border-t border-outline/10">
+<p class="font-body-md text-body-md text-secondary">
+                        Spearheading the overhaul of mission-critical control panels. Implementing skeuomorphic design systems to reduce operator cognitive load by 24%.
+                    </p>
+</div>
+</div>
+<!-- Role 2 -->
+<div class="group mechanical-transition hover:-translate-y-1 bg-surface neumorphic-extruded border border-white/40 p-6 rounded-lg relative bg-noise">
+<div class="screw-head top-2 left-2"></div>
+<div class="screw-head top-2 right-2"></div>
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+<div>
+<div class="font-technical-data text-technical-data text-safety-orange mb-1">2018 — 2021</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Senior UX Mechanist</h3>
+<div class="font-technical-label text-technical-label text-secondary uppercase">Titan Heavy Industries</div>
+</div>
+<div class="bg-surface-container-highest px-3 py-1 rounded text-primary font-technical-data text-technical-data border border-outline/10">
+                        MID_LVL_09
+                    </div>
+</div>
+<div class="mt-4 pt-4 border-t border-outline/10">
+<p class="font-body-md text-body-md text-secondary">
+                        Designed tactile mobile ecosystems for field operators. Focused on high-contrast, accessibility-first industrial software modules.
+                    </p>
+</div>
+</div>
+<!-- Role 3 -->
+<div class="group mechanical-transition hover:-translate-y-1 bg-surface neumorphic-extruded border border-white/40 p-6 rounded-lg relative bg-noise">
+<div class="screw-head top-2 left-2"></div>
+<div class="screw-head top-2 right-2"></div>
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+<div>
+<div class="font-technical-data text-technical-data text-safety-orange mb-1">2015 — 2018</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Junior Prototype Engineer</h3>
+<div class="font-technical-label text-technical-label text-secondary uppercase">Foundry Labs</div>
+</div>
+<div class="bg-surface-container-highest px-3 py-1 rounded text-primary font-technical-data text-technical-data border border-outline/10">
+                        JR_LVL_01
+                    </div>
+</div>
+<div class="mt-4 pt-4 border-t border-outline/10">
+<p class="font-body-md text-body-md text-secondary">
+                        Rapid prototyping of physical control surfaces and mapping them to low-latency digital twins.
+                    </p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-8 border-t border-outline/20 bg-carbon-fiber dark:bg-black mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center px-panel-margin gap-component-gap">
+<div class="font-technical-label text-technical-label text-on-surface text-white">DANAH GAO</div>
+<div class="font-technical-data text-technical-data uppercase text-safety-orange tracking-widest">
+                © 2024 DANAH GAO. ALL RIGHTS RESERVED.
+            </div>
+<div class="flex gap-gutter">
+<a class="font-technical-data text-technical-data uppercase text-secondary hover:text-white transition-colors duration-200" href="#">GITHUB</a>
+<a class="font-technical-data text-technical-data uppercase text-secondary hover:text-white transition-colors duration-200" href="#">LINKEDIN</a>
+<a class="font-technical-data text-technical-data uppercase text-secondary hover:text-white transition-colors duration-200" href="#">SOURCE</a>
+</div>
+</div>
+</footer>
+</body></html>
