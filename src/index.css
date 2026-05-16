@@ -226,17 +226,59 @@
       inset -2px -2px 5px rgba(255, 255, 255, 0.7),
       inset 2px 2px 5px rgba(0, 0, 0, 0.1);
   }
+}
 
-  .page-fade-in {
-    animation: stitch-fade-in 0.38s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+/* View Transitions: vertical “long canvas” slide between routes (Chrome / Edge / Safari 18+) */
+@keyframes vt-page-out-up {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes vt-page-out-down {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes vt-page-in-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes vt-page-in-down {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-page-nav='forward']::view-transition-old(root) {
+    animation: vt-page-out-up 0.72s cubic-bezier(0.33, 1, 0.68, 1) both;
   }
 
-  @keyframes stitch-fade-in {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
+  html[data-page-nav='forward']::view-transition-new(root) {
+    animation: vt-page-in-up 0.72s cubic-bezier(0.33, 1, 0.68, 1) both;
+  }
+
+  html[data-page-nav='back']::view-transition-old(root) {
+    animation: vt-page-out-down 0.72s cubic-bezier(0.33, 1, 0.68, 1) both;
+  }
+
+  html[data-page-nav='back']::view-transition-new(root) {
+    animation: vt-page-in-down 0.72s cubic-bezier(0.33, 1, 0.68, 1) both;
   }
 }

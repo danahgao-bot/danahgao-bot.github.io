@@ -1,10 +1,12 @@
 import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
+import { useSequentialPageNavigation } from '../hooks/useSequentialPageNavigation'
 import { NavBar } from './NavBar'
 import { SiteFooter } from './SiteFooter'
 
 export function Layout() {
   const { pathname } = useLocation()
+  useSequentialPageNavigation()
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -17,7 +19,7 @@ export function Layout() {
       <NavBar />
       <div
         key={pathname}
-        className={`page-fade-in ${isHome ? '' : 'min-h-screen pb-28 pt-16'}`}
+        className={isHome ? '' : 'min-h-screen pb-28 pt-16'}
       >
         <Outlet />
       </div>

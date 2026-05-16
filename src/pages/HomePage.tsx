@@ -1,83 +1,39 @@
 import { useMemo } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import Aurora from '../components/Aurora'
 import { MaterialIcon } from '../components/MaterialIcon'
+import { primePageNavTransition } from '../lib/pageNavTransition'
 import { canUseWebGL2 } from '../lib/webgl2'
 
-function DevicePanel() {
+function PortraitPlaceholder() {
   return (
     <div className="relative hidden justify-center lg:flex lg:col-span-5">
-      <div className="relative h-[550px] w-[400px] rounded-[40px] border-4 border-white/50 bg-panel-surface p-inner-padding shadow-[8px_8px_20px_#b8c2d1,-8px_-8px_20px_#ffffff]">
-        <div className="absolute left-6 top-6 flex h-4 w-4 items-center justify-center rounded-full bg-surface-container-high shadow-inner">
-          <div className="h-0.5 w-full rotate-45 bg-secondary/30" />
+      <div className="relative w-full max-w-[360px]">
+        <div className="font-technical-label mb-2 text-center uppercase tracking-[0.2em] text-on-surface-variant opacity-70">
+          VISUAL_ID // PORTRAIT
         </div>
-        <div className="absolute right-6 top-6 flex h-4 w-4 items-center justify-center rounded-full bg-surface-container-high shadow-inner">
-          <div className="h-0.5 w-full -rotate-45 bg-secondary/30" />
-        </div>
-        <div className="flex h-full flex-col gap-gutter rounded-[30px] border border-black/40 p-6 carbon-fiber-pattern">
-          <div className="relative flex flex-grow flex-col overflow-hidden rounded-xl bg-[#1a1c1e] p-gutter shadow-[inset_4px_4px_12px_rgba(0,0,0,0.8)] scanlines">
-            <div className="mb-6 flex items-start justify-between">
-              <div className="font-technical-label text-[10px] text-tertiary-fixed-dim">
-                SYSTEM_DIAGNOSTIC
-              </div>
-              <div className="h-2 w-2 rounded-full bg-status-green shadow-[0_0_6px_#2ed573]" />
+        <div
+          className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border-2 border-dashed border-outline/45 bg-surface-container-low shadow-[8px_8px_20px_#b8c2d1,-8px_-8px_20px_#ffffff,inset_0_0_0_1px_rgba(255,255,255,0.35)]"
+          role="img"
+          aria-label="个人形象照占位"
+        >
+          <div className="pointer-events-none absolute inset-0 opacity-[0.06] bg-noise-texture" aria-hidden />
+          <div className="flex h-full flex-col items-center justify-center gap-4 px-6 py-10 text-center">
+            <div className="flex h-20 w-20 items-center justify-center rounded-full border border-outline/30 bg-surface/80 shadow-[inset_2px_2px_8px_rgba(0,0,0,0.08)]">
+              <MaterialIcon name="account_circle" className="text-5xl text-secondary/50" />
             </div>
-            <div className="space-y-6">
-              <div className="space-y-2">
-                <div className="flex justify-between font-technical-label text-[9px] text-on-surface-variant">
-                  <span>LOAD_BEARING_STRESS</span>
-                  <span>88%</span>
-                </div>
-                <div className="h-2 w-full overflow-hidden rounded-full bg-black">
-                  <div className="h-full w-[88%] bg-safety-orange shadow-[0_0_10px_#ff4757]" />
-                </div>
-              </div>
-              <div className="space-y-2">
-                <div className="flex justify-between font-technical-label text-[9px] text-on-surface-variant">
-                  <span>AERODYNAMIC_DRAG</span>
-                  <span>12%</span>
-                </div>
-                <div className="h-2 w-full overflow-hidden rounded-full bg-black">
-                  <div className="h-full w-[12%] bg-tertiary-fixed shadow-[0_0_10px_#7ef9ca]" />
-                </div>
-              </div>
-              <div className="flex h-24 items-end gap-1 border-b border-white/5 px-2 pb-1">
-                {[40, 60, 90, 55, 75, 30].map((h, i) => (
-                  <div
-                    key={i}
-                    className="flex-grow rounded-t-sm bg-tertiary-fixed/40"
-                    style={{ height: `${h}%` }}
-                  />
-                ))}
-              </div>
-            </div>
-            <div className="animate-pulse absolute bottom-4 left-4 font-technical-label text-[9px] text-on-surface-variant">
-              SCANNING_FOR_COLLISION... [OK]
+            <div>
+              <p className="font-technical-data text-sm tracking-wide text-on-surface">
+                PORTRAIT_PLACEHOLDER
+              </p>
+              <p className="font-technical-label mt-2 text-secondary opacity-80">
+                个人形象照占位
+              </p>
+              <p className="font-technical-label mt-3 text-[10px] uppercase tracking-widest text-on-surface-variant opacity-60">
+                RECOMMENDED_3:4 · REPLACE_WITH_IMAGE
+              </p>
             </div>
           </div>
-          <div className="grid h-32 grid-cols-3 gap-component-gap">
-            {[
-              { label: 'PWR_01', child: <div className="h-2 w-2 rounded-full bg-safety-orange" /> },
-              { label: 'FRQ_MOD', child: <div className="h-0.5 w-4 bg-white/20" /> },
-              { label: 'AUX_V', child: <div className="h-3 w-1 rounded-full bg-white/20" /> },
-            ].map(({ label, child }) => (
-              <div
-                key={label}
-                className="flex flex-col items-center justify-center rounded-lg border border-white/5 bg-surface-container-highest/10 p-2"
-              >
-                <div className="mb-2 flex h-6 w-6 items-center justify-center rounded-full border border-white/20">
-                  {child}
-                </div>
-                <span className="font-technical-label text-[8px] text-white/50">{label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="absolute bottom-6 left-6 flex h-4 w-4 items-center justify-center rounded-full bg-surface-container-high shadow-inner">
-          <div className="h-0.5 w-full rotate-12 bg-secondary/30" />
-        </div>
-        <div className="absolute bottom-6 right-6 flex h-4 w-4 items-center justify-center rounded-full bg-surface-container-high shadow-inner">
-          <div className="h-0.5 w-full -rotate-12 bg-secondary/30" />
         </div>
       </div>
     </div>
@@ -85,6 +41,7 @@ function DevicePanel() {
 }
 
 export function HomePage() {
+  const location = useLocation()
   const showAurora = useMemo(() => canUseWebGL2(), [])
 
   return (
@@ -111,16 +68,9 @@ export function HomePage() {
         <section className="relative flex flex-1 items-center justify-center py-8">
           <div className="grid w-full max-w-7xl grid-cols-12 items-center gap-gutter px-panel-margin pt-2">
             <div className="col-span-12 flex h-full flex-col items-center justify-center text-center lg:col-span-7 lg:items-start lg:text-left">
-              <div className="mb-gutter flex flex-col items-center lg:items-start">
-                <div className="flex h-48 w-48 items-center justify-center rounded-lg border-2 border-dashed border-outline/40 bg-surface-container-low shadow-[inset_-2px_-2px_5px_rgba(255,255,255,0.7),inset_2px_2px_5px_rgba(0,0,0,0.1)]">
-                  <span className="font-technical-label uppercase text-secondary opacity-50">
-                    AVATAR
-                  </span>
-                </div>
-                <div className="mt-component-gap flex items-center gap-unit">
-                  <div className="h-3 w-3 rounded-full bg-status-green shadow-[0_0_8px_#2ed573]" />
-                  <span className="font-technical-label text-status-green">ONLINE</span>
-                </div>
+              <div className="mb-gutter flex items-center justify-center gap-unit lg:justify-start">
+                <div className="h-3 w-3 rounded-full bg-status-green shadow-[0_0_8px_#2ed573]" />
+                <span className="font-technical-label text-status-green">ONLINE</span>
               </div>
               <h1 className="mb-2 font-headline-lg text-5xl font-extrabold leading-none tracking-tighter text-on-surface lg:text-7xl xl:text-[80px]">
                 DANAH GAO
@@ -130,6 +80,8 @@ export function HomePage() {
               </p>
               <Link
                 to="/contact"
+                viewTransition
+                onClick={() => primePageNavTransition(location.pathname, '/contact')}
                 className="group relative overflow-hidden rounded-lg bg-safety-orange px-10 py-5 uppercase tracking-widest text-white shadow-[4px_4px_10px_#b8c2d1,-4px_-4px_10px_#ffffff] transition-all mechanical-ease hover:shadow-[2px_2px_5px_#b8c2d1,-2px_-2px_5px_#ffffff] active:scale-95 active:shadow-[inset_2px_2px_5px_rgba(0,0,0,0.2)]"
               >
                 <span className="relative z-10 flex items-center gap-2 font-technical-data">
@@ -150,7 +102,7 @@ export function HomePage() {
                 ))}
               </div>
             </div>
-            <DevicePanel />
+            <PortraitPlaceholder />
           </div>
         </section>
       </main>

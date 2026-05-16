@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { NavLink } from 'react-router-dom'
+import { NavLink, useLocation } from 'react-router-dom'
+import { primePageNavTransition } from '../lib/pageNavTransition'
 import { MaterialIcon } from './MaterialIcon'
 
 const links = [
@@ -11,6 +12,9 @@ const links = [
 
 export function NavBar() {
   const [open, setOpen] = useState(false)
+  const location = useLocation()
+
+  const beforeNav = (to: string) => () => primePageNavTransition(location.pathname, to)
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     [
@@ -26,6 +30,8 @@ export function NavBar() {
       <nav className="nav-inset fixed left-0 right-0 top-0 z-50 flex h-16 max-w-full items-center justify-between border-b border-white/10 bg-surface/80 px-gutter backdrop-blur-md">
         <NavLink
           to="/"
+          viewTransition
+          onClick={beforeNav('/')}
           className="font-headline-sm font-extrabold tracking-tighter text-primary"
         >
           DANAH GAO
@@ -33,7 +39,14 @@ export function NavBar() {
 
         <div className="hidden items-center gap-gutter md:flex">
           {links.map(({ to, label, end }) => (
-            <NavLink key={to} to={to} end={end} className={linkClass}>
+            <NavLink
+              key={to}
+              to={to}
+              end={end}
+              viewTransition
+              onClick={beforeNav(to)}
+              className={linkClass}
+            >
               {label}
             </NavLink>
           ))}
@@ -73,8 +86,12 @@ export function NavBar() {
             key={to}
             to={to}
             end={end}
+            viewTransition
+            onClick={() => {
+              primePageNavTransition(location.pathname, to)
+              setOpen(false)
+            }}
             className={linkClass}
-            onClick={() => setOpen(false)}
           >
             {label}
           </NavLink>
